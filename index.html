@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dara’s Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Dara, a statistics student building models and dashboards from satellite and climate data.">
+<meta name="theme-color" content="#26286C">
+<!-- gambar pratinjau link, ganti alamatnya kalau domainnya beda -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dara’s Portfolio">
+<meta property="og:description" content="Statistics student building models and dashboards from satellite and climate data.">
+<meta property="og:image" content="https://ruraaara.github.io/img/pratinjau-link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chibi Dara sitting on a crescent moon next to her bunny-eared robot">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/ikon-dara.png">
+<link rel="preload" href="fonts/potta-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rocknroll-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="meteors" id="meteors" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="brand" href="#beranda"><span class="brand-medal" id="brandMedal"></span><b>Dara</b></a>
+  <div class="hud-right">
+    <div class="explore" id="explore" role="progressbar" aria-label="Exploration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="ex-ic" id="exIc"></span>
+      <span class="ex-txt">Explored <b id="exPct">0%</b></span>
+      <span class="ex-bar"><i id="exBar"></i></span>
+    </div>
+    <button class="hud-btn" id="replay" type="button" aria-label="Replay intro"></button>
+    <a class="hud-btn" id="ghBtn" href="https://github.com/ruraaara" target="_blank" rel="noopener" aria-label="GitHub"></a>
+    <a class="hud-kontak" id="ktBtn" href="#kontak" data-jump aria-label="Contact"></a>
+  </div>
+</header>
+
+<main id="main"></main>
+<div class="alas" aria-hidden="true"></div>
+
+<nav class="dock" id="dock" aria-label="Sections"></nav>
+<div class="unlock" id="unlock" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="fx-emb" id="fxEmb" aria-hidden="true"></div>
+
+<div class="intro" id="intro">
+  <canvas id="fxi" aria-hidden="true"></canvas>
+  <svg class="sigil" id="sigil" viewBox="-150 -150 300 300" aria-hidden="true"></svg>
+  <div class="flash"></div>
+  <button class="skip" id="skip" type="button" aria-label="Skip intro"></button>
+</div>
+
+<noscript><p class="nojs">This portfolio needs JavaScript to show its content.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/judul.js"></script>
+<script src="js/shape.js"></script>
+<script src="js/deco.js"></script>
+<script src="js/art.js"></script>
+<script src="js/banner.js"></script>
+<script src="js/chara.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/meteor.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+<script src="js/intro.js"></script>
+</body>
+</html>
