@@ -6,7 +6,7 @@
 
 I study statistics, and I wanted a portfolio that feels like opening a game event, not another dashboard. Each project is an event screen, each tool is a planet, and 2026 is a winding road that chibi me walks along with a robot companion.
 
-The site is plain HTML, CSS, and JavaScript, with GSAP for the motion. Almost everything on it is drawn in SVG: the scenery, the characters, the lettering, and all 31 enamel pins.
+The site is plain HTML, CSS, and JavaScript, with GSAP for the motion. Almost everything on it is drawn in SVG: the scenery, the characters, the lettering, and all 33 enamel pins.
 
 ## Projects
 
@@ -18,7 +18,7 @@ The site is plain HTML, CSS, and JavaScript, with GSAP for the motion. Almost ev
 | <img src="img/pin/malas.svg" width="80" height="80" alt="MaLaS ngoding pin: a cat asleep on a keyboard"><br>**MaLaS ngoding** | How can people who don’t code yet still try classification, regression, and clustering?<br><br>Statistical ML course<br>[App](https://ruraaara.pythonanywhere.com/), [code](https://github.com/ruraaara/MaLaS-ngoding) |
 | <img src="img/pin/cdc.svg" width="80" height="80" alt="Placement Monitoring pin: a briefcase and a graduation cap"><br>**Placement Monitoring** | At which stage do most candidates drop out, and which students are most ready to be placed?<br><br>CDC SSF UNS 2026<br>[Dashboard](https://ssf-uns-dashboard-comp-5cnjoaiywt8yccebdyvhvm.streamlit.app/), [code](https://github.com/ruraaara/SSF-UNS-Dashboard-Comp) |
 
-The site also holds 11 coursework badges, 20 tools in the Tool Galaxy, and 12 stops along the 2026 Trail.
+The site also holds 13 coursework badges, 20 tools in the Tool Galaxy, and 14 stops along the 2026 Trail.
 
 ## Concept and design
 
@@ -35,6 +35,7 @@ The palette, type, spacing, and the rules that keep the boards calm are in [DESI
 
 - The stars behind the home screen are real constellations: Lepus, the hare, and Crux, which is called Gubug Penceng in Javanese. Scorpius sits on the Tool Galaxy board.
 - The Poisson regression badge is a koi, because *poisson* is French for fish.
+- The bookshelf on the Statistics in R badge holds 11 books, one for each subject. Their heights follow a normal curve.
 - On the orange juice badge, the orange slice is a pie chart and the glass is a bar chart.
 - The key on the last badge has teeth shaped like git branches.
 - The page ends above the clouds at Merapi and Merbabu, two volcanoes north of Yogyakarta. The hearts rise from Merapi’s crater.

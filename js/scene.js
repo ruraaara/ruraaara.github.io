@@ -370,7 +370,7 @@ window.SCENE = (() => {
     jejak(Wd, Hd, g) {
       let cl = '';
       for (let y = 380, k = 0; y < Hd - 300; y += 420, k++) { const left = k % 2 === 0, cw = 260 + (k % 3) * 60; cl += S.cloudLit(left ? -cw * .45 : Wd - cw * .55, y, cw, cw * .32, 30 + k, y / Hd < .4 ? '#E7DBFF' : '#FFFFFF', '#FFFFFF'); }
-      return starField(Wd, Math.min(Hd * .3, 900), 53, '#fff', 'down', .9) + cl + (sempit(Wd) ? '' : birds(Wd * .78, Hd * .8, 4, 1.1, '#6A6FB0', 5) + birds(Wd * .1, Hd * .66, 3, .9, '#8A72CA', 9))
+      return starField(Wd, Math.min(Hd * .3, 900), 53, '#fff', 'down', .9) + cl + (sempit(Wd) ? '' : birds(Wd * .2, Hd * .842, 4, 1.1, '#6A6FB0', 5) + birds(Wd * .1, Hd * .66, 3, .9, '#8A72CA', 9))
         + (sempit(Wd) ? H.moon(Wd - 62, 336, 30) : H.moon(Math.min(Wd - 44, kananTeks(Wd * .88, 46)), 160, 34)) + sparkles(0, 0, Wd, Hd * .35, 16, 101, ['#fff', '#FFE9A8']);
     },
     kontak(Wd, Hd, g) {
@@ -404,7 +404,7 @@ window.SCENE = (() => {
     cdc: (Wd, Hs) => sparkles(0, 0, Wd, Hs * .6, 10, 19, ['#FFE9A8', '#fff']),
     arsip: (Wd, Hs) => sparkles(0, 0, Wd, Hs, 12, 23, ['#fff', '#9FE3FF']),
     inventaris: (Wd, Hs) => sparkles(0, 0, Wd, Hs, 12, 29, ['#fff', '#FFE9A8']),
-    jejak: (Wd, Hs) => birds(Wd * .6, Hs * .2, 3, .9, '#6A7FB0', 6)
+    jejak: (Wd, Hs) => sempit(Wd) ? '' : birds(Wd * .2, Hs * .2, 3, .9, '#6A7FB0', 6)
   };
 
   // hiasan bergerak, elemen HTML kecil yang digerakkan CSS

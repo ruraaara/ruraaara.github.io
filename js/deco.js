@@ -60,6 +60,19 @@ window.DECO = (() => {
     return o.rough ? rough(out) : out;
   }
   // gabungan lingkaran jadi satu garis luar. items: [x, y, r] atau [x, y, rx, ry]
+  // tepi awan lebar: ambil busur yang kelihatan dari tiap bulatan, lalu sambung ke busur terdekat, jadi garisnya gak melipat
+  function tepiAwan(items) {
+    const busur = [], jarak = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    items.forEach(([x, y, rx, ry = rx], k) => {
+      const n = 96, t = Array.from({ length: n }, (_, i) => [x + Math.cos(i / n * 2 * Math.PI) * rx, y + Math.sin(i / n * 2 * Math.PI) * ry]);
+      const luar = t.map(([a, b]) => items.every(([x2, y2, rx2, ry2 = rx2], j) => j === k || ((a - x2) / rx2) ** 2 + ((b - y2) / ry2) ** 2 > 1));
+      for (let i = 0; i < n; i++) if (luar[i] && !luar[(i + n - 1) % n]) { const b = []; for (let q = i; luar[q % n] && b.length < n; q++) b.push(t[q % n]); if (b.length > 3) busur.push(b); }
+    });
+    const urut = [busur.shift()];
+    while (busur.length) { const a = urut[urut.length - 1], z = a[a.length - 1]; let m = 0; busur.forEach((b, i) => { if (jarak(b[0], z) < jarak(busur[m][0], z)) m = i; }); if (urut.length > 2 && jarak(urut[0][0], z) < jarak(busur[m][0], z)) break; urut.push(busur.splice(m, 1)[0]); }
+    // ujung busur dipotong dikit biar lekuknya bulat
+    return S.closed(urut.flatMap(b => { const e = b.length > 9 ? 2 : 0, c = b.slice(e, b.length - e), m = Math.max(2, Math.round(c.length / 6)); return Array.from({ length: m + 1 }, (_, i) => c[Math.round(i / m * (c.length - 1))]); }));
+  }
   function blobPath(items) {
     const E = items.map(([x, y, rx, ry]) => [x, y, rx, ry || rx]);
     let wx = 0, wy = 0, ws = 0; E.forEach(([x, y, rx, ry]) => { const a = rx * ry; wx += x * a; wy += y * a; ws += a; });
@@ -282,12 +295,18 @@ window.DECO = (() => {
     return benda(x, y, s, rot, sayap + `<g transform="scale(1 -1)">${sayap}</g>` + bid(ekor, c) + pol('M-13 -2.600H-19V2.600H-13ZM-26 -2.500H-32V2.500H-26ZM-39 -2.700H-45V2.700H-39Z', muda) + gar(ekor) + bid(el_(2, 0, 9.600, 5.800), c) + pol('M-5 -2C-2 -4.800 6 -4.800 9 -2C5 -1.200 -1 -1.200 -5 -2Z', muda) + bid(bulat(12, 0, 4.200), muda) + bid(bulat(13.800, -3.700, 3.300) + bulat(13.800, 3.700, 3.300), '#2b5f86') + pol(bulat(14.800, -4.700, .9) + bulat(14.800, 2.700, .9), '#ffffff'));
   }
   function balon(x, y, s = 1, o = {}) {
-    const { c = '#ff9fc4', c2 = '#fff3dc', telinga = true } = o, B = 'M-10 43C-15 30 -41 16 -41 -9A41 41 0 0 1 41 -9C41 16 15 30 10 43Z', tua = mix(c, '#5b3a86', .3);
-    const kuping = [-1, 1].map(m => `<g transform="translate(${m * 15} -40) rotate(${m * 13})">${bid('M-7 13C-11 -4 -10 -26 0 -34C10 -26 11 -4 7 13Z', c2)}${pol('M-3 9C-5.600 -4 -5 -18 0 -24.600C5 -18 5.600 -4 3 9Z', c)}</g>`).join('');
-    const juring = pol('M-50 -60H50V50H-50Z', c) + pol(el_(0, -6, 30, 56), c2) + pol(el_(0, -6, 14.500, 56), c) + pol('M14 -52C40 -34 35 18 4 46H60V-60Z', tua, ' opacity=".28"');
-    const jahit = gar('M-7 -49.600C-34 -34 -34 24 -7.500 43M7 -49.600C34 -34 34 24 7.500 43M0 -50C-19 -34 -19 24 -2.500 43M0 -50C19 -34 19 24 2.500 43', .7, s);
-    return benda(x, y, s, 0, (telinga ? kuping : '') + gar('M-9 43L-8 57M9 43L8 57M-3 44L-2.800 57M3 44L2.800 57', .8, s) + clip(`<path d="${B}"/>`, juring + jahit + bid('M-46 7Q0 25 46 7V16.500Q0 34.500 -46 16.500Z', tua)) + pol([-31, -19, -6.500, 6.500, 19, 31].map(q => bulat(q, 20.800 - q * q * .0084, 2.300)).join(''), '#f8d98a') + gar(B)
-      + bid('M0 46C3 50 4 52 3.200 54.600C2.600 56.400 1.400 57 0 57C-1.400 57 -2.600 56.400 -3.200 54.600C-4 52 -3 50 0 46Z', '#f6974b') + bid('M-10 57H10L8.400 71Q8 73.400 5.800 73.400H-5.800Q-8 73.400 -8.400 71Z', '#d79a5c') + gar('M-9.300 63H9.300M-8.700 68H8.700M-3.400 58V73M3.400 58V73', .6, s) + bid('M-11.400 55.400H11.400V59.400H-11.400Z', '#f3cf98'));
+    const { c = '#ff9fc4', c2 = '#fff3dc', telinga = true, tua: tuaan } = o, tua = tuaan || mix(c, '#5b3a86', .3), sisi = [];
+    // tepi kanan balon dari puncak ke leher. juring dan jahitan = tepi yang sama, dikali k
+    for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI / 2; sisi.push([42 * Math.sin(a), -8 - 42 * Math.cos(a)]); }
+    for (let i = 1; i <= 16; i++) { const t = i / 16, u = 1 - t; sisi.push([42 * u * u * u + 126 * u * u * t + 66 * u * t * t + 11 * t * t * t, -8 * u * u * u + 21 * u * u * t + 81 * u * t * t + 42 * t * t * t]); }
+    const tepi = (k, balik) => (balik ? sisi.slice().reverse() : sisi).map(([a, b]) => `${f(a * k)} ${f(b)}`).join('L');
+    const juring = (a, b, w, x = '') => pol(`M${tepi(a)}L${tepi(b, 1)}Z`, w, x), B = `M${tepi(-1)}L${tepi(1, 1)}Z`;
+    const kuping = [-1, 1].map(m => `<g transform="translate(${m * 17} -40) rotate(${m * 14})">${bid('M-8.500 12C-12 -6 -11 -31 0 -31C11 -31 12 -6 8.500 12Z', c2)}${pol('M-4.300 8C-6.500 -5 -6 -23.500 0 -23.500C6 -23.500 6.500 -5 4.300 8Z', c)}</g>`).join('');
+    const pita = [-34, -23, -11.500, 0, 11.500, 23, 34].map(q => bulat(q, 19.500 - q * q * .0043, 1.900)).join('');
+    const isi = juring(-1, 1, c) + juring(-.78, -.32, c2) + juring(.32, .78, c2) + juring(.78, 1, tua, ' opacity=".45"') + juring(.32, .78, tua, ' opacity=".14"') + gar([-.78, -.32, .32, .78].map(k => 'M' + tepi(k)).join(''), .7, s)
+      + bid('M-46 5.500Q0 23.700 46 5.500V15.500Q0 33.700 -46 15.500Z', tua) + pol(pita, '#f8d98a') + ln('M-27 -20C-26 -28 -23 -34 -18.500 -38.500', '#ffffff', 3.200, ' opacity=".85"');
+    return benda(x, y, s, 0, (telinga ? kuping : '') + gar('M-10 45L-12 60M10 45L12 60', .8, s) + bid('M0 48C3.600 52 5 54.500 4 57.500H-4C-5 54.500 -3.600 52 0 48Z', '#f6974b') + clip(`<path d="${B}"/>`, isi) + gar(B)
+      + bid('M-12.500 41H12.500L10.500 47H-10.500Z', tua) + bid('M-13 60H13L11 72Q10.600 75 7.600 75H-7.600Q-10.600 75 -11 72Z', '#d79a5c') + gar('M-12 66.500H12', .7, s) + bid('M-13.500 57.500H13.500Q15 57.500 15 59.500T13.500 61.500H-13.500Q-15 61.500 -15 59.500T-13.500 57.500Z', '#f3cf98'));
   }
 
   const injakan = (x, y, s, rot, c, op = .6) => `<g ${tr(x, y, s, rot)} fill="${c}" opacity="${op}">${S.tapak}</g>`;
@@ -801,7 +820,7 @@ window.DECO = (() => {
 
   function cloudBg(x, y, w, h, seed, c, lit, k, o) {
     const { bumps } = S.cloud(x, y, w, h, seed, o || {}), base = (c || '#ffffff').toLowerCase();
-    const sh = `<path d="${blobPath(bumps.concat([[x + w / 2, y + h * .64, w * .47, h * .32]]))}"/>`;
+    const sh = `<path d="${tepiAwan(bumps.concat([[x + w / 2, y + h * .64, w * .47, h * .32]]))}"/>`;
     const [g, u] = lin([[0, '#ffffff'], [.6, base], [1, mix(base, '#9fb0e8', .22)]]);
     return g + gen(sh, base, { rim: mix(base, '#7f8cd0', .34), rw: Math.max(2, h * .035), inset: Math.max(3, h * .06), cw: Math.max(1.4, h * .022), cream: '#ffffff', fill: u, noise: 'l', nO: .32, rough: true });
   }

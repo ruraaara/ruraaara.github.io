@@ -265,8 +265,8 @@
   }
 
   // jejak
-  // balon udara: [titik ke-, lebar, warna, warna kedua]
-  const BALON = [[1, 104, '#ff9fc4', '#fff3dc'], [4, 128, '#8fb8ff', '#ffffff'], [7, 96, '#ffc873', '#fff6e0'], [10, 118, '#b9a0ff', '#fff0fa']];
+  // balon udara: [titik ke-, lebar, warna, warna kedua, warna pita]
+  const BALON = [[1, 104, '#ff9fc4', '#fff3dc'], [4, 128, '#8fb8ff', '#ffffff'], [7, 96, '#ffc873', '#fff6e0', '#e8935a'], [10, 118, '#b9a0ff', '#fff0fa']];
   function jejak() {
     const t = D.jejak;
     const cps = t.item.map((it, k) => {
@@ -280,7 +280,7 @@
         <div class="sec-head row">${banner('jejak', SECW.jejak, t.judul, '', 't-jejak')}<p class="sub">${esc(t.sub)}</p></div>
         <div class="road" id="road">
           <svg class="road-svg" id="roadSvg" aria-hidden="true"></svg>
-          ${BALON.map(([k, w, c, c2], i) => `<i class="flt balon" data-b="${k}" aria-hidden="true" style="--w:${w}px;--a:fl-bob;--t:${7 + i * 1.3}s;--d:${-i * 2.1}s;--r0:-2deg;--r1:2.5deg"><svg viewBox="-46 -80 92 158">${window.DECO.balon(0, 0, 1, { c, c2 })}</svg></i>`).join('')}
+          ${BALON.map(([k, w, c, c2, tua], i) => `<i class="flt balon" data-b="${k}" aria-hidden="true" style="--w:${w}px;--a:fl-bob;--t:${7 + i * 1.3}s;--d:${-i * 2.1}s;--r0:-2deg;--r1:2.5deg"><svg viewBox="-46 -80 92 158">${window.DECO.balon(0, 0, 1, { c, c2, tua })}</svg></i>`).join('')}
           <ol class="cps">${cps}</ol>
           <div class="walker w-bot" id="wBot"><div class="flip"><div class="inner">${C.bot()}</div></div></div>
           <div class="walker w-dara" id="wDara"><div class="flip"><div class="inner">${C.dara({ pose: 'walk', lembar: 1 })}</div></div></div>

@@ -177,4 +177,27 @@ P.pasir = () => {
   return tepi(luar, '#7c2440') + [[-56, -84, 1], [56, -84, -1], [-56, 84, -1], [56, 84, 1]].map(([x, y, k]) => ikal(x, y, 15, k, '#a8374c', y < 0 ? 90 : -90)).join('') + jendela(bulat(0, 0, 70), sinar(0, 0, 110, 20, '#511a33') + [[-52, -20, 7], [50, 26, 7], [-48, 28, 4], [50, -36, 4]].map(a => bintang(...a)).join(''), '#34101f', KREM) + pita + tiang(-42) + tiang(42) + s(kaca, '#e4eef2') + potong(kaca, dalam) + garis(kaca) + garis('M-24 -66C-27 -48 -22 -32 -14 -22', W * .9, '#fbf8f1') + tutup(-90, 1) + tutup(76, -1).replace('y="65"', 'y="67"') + bunga(-74, 74, 17, 5, PUTIH, '#f0b85a', 12) + daun(-62, 88, 32, 9, 24, '#5fa36a') + daun(-86, 84, 28, 8, 128, '#4f9a5b') + bunga(76, -72, 14, 5, PUTIH, '#f0b85a', 30) + permata(-94, 0, 5, 8, ['#f6c9d6', '#e58fae', '#a8374c'], 90) + permata(94, 0, 5, 8, ['#f6c9d6', '#e58fae', '#a8374c'], 90);
 };
 
+// Statistics in R: rak library(), 11 buku untuk 11 topik, tingginya membentuk kurva normal
+P.pustaka = () => {
+  const warna = ['#5a8bd0', '#f2c56a', '#3fa59c', '#d8705f', '#f3ead6', '#e6a63c', '#5a8bd0', '#3fa59c', '#f3ead6', '#d8705f', '#f2c56a'], l = 12.6, dasar = 50;
+  const tinggi = i => 26 + 76 * Math.exp(-((i - 5) ** 2) / 9);
+  const buku = warna.map((c, i) => { const x = (i - 5.5) * l, h = tinggi(i), y = dasar - h; return kotak(x, y, l, h, 2, c) + garis(`M${f(x + 1)} ${f(y + 8)}h${l - 2}M${f(x + 1)} ${dasar - 7}h${l - 2}`, W * .8); }).join('');
+  const kurva = K([[-88, 20], ...warna.map((_, i) => [(i - 5) * l, dasar - tinggi(i) - 11]), [88, 20]], false);
+  const luar = sim([[0, -114, 1], [30, -98], [74, -84], [98, -46], [104, 4], [92, 52], [60, 88], [0, 108, 1]]), dalam = sim([[0, -92, 1], [28, -80], [62, -68], [80, -38], [85, 2], [76, 44], [50, 72], [0, 88, 1]]);
+  const pandang = polos('M-100 -100H100V100H-100Z', '#1d4f63') + sinar(0, 50, 170, 13, '#2a6b80', -180, 0) + [[-52, -40, 7], [54, -36, 6], [-66, -10, 5], [66, -8, 5]].map(a => bintang(...a, KREM)).join('');
+  const rak = kotak(-98, 50, 196, 13, 4, '#c98a4b') + s('M-78 63H-60V70C-60 80 -70 84 -78 84Z', '#8f5a2c') + s('M78 63H60V70C60 80 70 84 78 84Z', '#8f5a2c');
+  const plakat = s('M-31 57H31L37 78L31 99H-31L-37 78Z', '#f0b85a') + s('M-13 92V64H3C17 64 17 81 4 82L15 92H5L-4 82V92ZM-4 71V76H2C6 76 6 71 2 71Z', '#1d4f63', ' fill-rule="evenodd"');
+  const tanaman = daun(84, 30, 30, 9, -128, '#3f8f63') + daun(86, 30, 28, 9, -46, '#3f8f63') + daun(85, 30, 40, 10, -88, '#5fae7a') + s('M72 30H98L93 50H77Z', '#d8705f') + kotak(69, 27, 32, 7, 2, '#e8907c');
+  return tepi(luar, '#2f7f86') + garis(sim([[0, -103, 1], [29, -89], [68, -76], [89, -42], [94, 3], [84, 48], [55, 80], [0, 98, 1]]), W * .7) + jendela(dalam, pandang, '#1d4f63', KREM) + garis(kurva, 3.4, '#f7cf6b') + buku + rak + tanaman + plakat;
+};
+
+// Pengenal aktivitas: sensor HP menangkap langkah sepatu
+P.langkah = () => {
+  const gel = 'M-40 -8H-26L-18 -28L-7 16L4 -34L14 8L21 -8H40';
+  const hp = di(-6, -22, -10, 1, kotak(-42, -72, 84, 142, 14, '#f3ead6') + kotak(-34, -60, 68, 116, 7, '#2b2360') + garis('M-9 -66H9', 3) + garis('M-34 -34H34M-34 18H34', W * .6) + C(0, -46, 5.5, '#f7cf6b') + garis(gel.replace('M-40', 'M-33').replace('H40', 'H33'), 4.4, '#7fe0c8'));
+  const sepatu = di(16, 58, -8, 1.18, s(K([[-54, -34, 1], [-22, -38, 1], [-8, -20], [22, -8], [50, 0], [60, 16], [58, 24, 1], [-54, 24, 1], [-58, -6]]), '#e8776a') + s(K([[22, -8, 1], [46, -2], [60, 14], [59, 22, 1], [30, 22, 1], [20, 8]]), PUTIH) + s('M-54 -34L-22 -38L-26 -24L-55 -20Z', PUTIH) + s(K([[-46, 22, 1], [-34, 2], [-14, 0], [-2, 22, 1]]), '#f7cf6b') + kotak(-60, 21, 122, 13, 6, PUTIH) + garis('M-42 29H46', W * .8) + garis('M-12 -22L2 -30M0 -15L13 -23M12 -9L24 -17', 4.2, PUTIH));
+  const gerak = garis('M-100 40H-70M-108 56H-72M-98 72H-70', 5, '#7fe0c8');
+  return tepi(roda(99, 111, 18), '#5a4596') + C(0, 0, 93, '#6f58b4') + paku(0, 0, 87, 30, 1.6) + jendela(bulat(0, 0, 78), sinar(0, -10, 150, 16, '#4a3a92') + [[-56, -36, 6], [-60, 6, 5], [58, 12, 5]].map(a => bintang(...a, KREM)).join(''), '#3a2d7c', KREM) + hp + gerak + sepatu;
+};
+
 module.exports = P;

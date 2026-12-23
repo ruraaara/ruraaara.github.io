@@ -232,6 +232,7 @@ body:not(.unlocked) .see{display:none}
 /* koleksi lencana */
 .arsip-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
 .badges{--md:148px;list-style:none;margin:0;padding:calc(var(--md)*.42) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--md)*.5) var(--g3)}
+.badges li:nth-last-child(2):nth-child(4n+1){grid-column-start:2}
 .badges a{position:relative;display:grid;justify-items:center;grid-template-rows:auto 1fr auto;gap:var(--g1);height:100%;padding:calc(var(--md)*.58) 10px 14px;border-radius:var(--r2);text-align:center;text-decoration:none;background:color-mix(in oklch,var(--bw) 34%,#1d2360);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ba) 62%,#ffe7b0),inset 0 0 0 5px color-mix(in srgb,var(--panel) 80%,transparent),inset 0 0 0 6px color-mix(in srgb,var(--ba) 30%,transparent);transition:transform .2s,box-shadow .2s}
 .badges a:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 2px var(--goldL),inset 0 0 0 5px color-mix(in srgb,var(--panel) 80%,transparent),inset 0 0 0 6px color-mix(in srgb,var(--ba) 70%,transparent),0 14px 26px -14px #0b1030}
 .badges .md{position:absolute;left:50%;top:calc(var(--md)*-.44);display:grid;width:var(--md);height:var(--md);margin-left:calc(var(--md)/-2);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
@@ -393,6 +394,7 @@ body:not(.unlocked) .see{display:none}
   .proj-body{grid-template-rows:auto}
   .proj-body>.banner,.proj-body>.window,.proj-body>.card{grid-column:1;grid-row:auto}
   .badges{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .badges li:nth-last-child(2):nth-child(4n+1){grid-column-start:auto}
   .hero-art{width:min(100%,380px)}
   .bio{max-width:36em}
   .hero-text{text-align:left}

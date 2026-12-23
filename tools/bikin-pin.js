@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), dasar = require('./pin-dasar.j
 const semua = Object.assign({}, ...['pin-koleksi.js', 'pin-kontak.js', 'pin-banner.js'].filter(n => fs.existsSync(path.join(__dirname, n))).map(n => require('./' + n)));
 const mau = process.argv.slice(2), KECIL = dasar.KECIL, keluar = path.join(__dirname, '..', 'img', 'pin', KECIL ? 'kecil' : '');
 // yang punya versi ikon kecil
-const DIPAKAI_KECIL = ['fuwa', 'lumen', 'agrialert', 'malas', 'cdc', 'arsip', 'inv', 'jejak', 'kontak', 'kompas', 'lonceng', 'github', 'piala', 'grafik', 'perceptron', 'neraca', 'satelit', 'pasir', 'kunci', 'sigmoid', 'poisson', 'jeruk', 'lebah', 'pohon', 'som'];
+const DIPAKAI_KECIL = ['fuwa', 'lumen', 'agrialert', 'malas', 'cdc', 'arsip', 'inv', 'jejak', 'kontak', 'kompas', 'lonceng', 'github', 'piala', 'grafik', 'perceptron', 'neraca', 'satelit', 'pasir', 'kunci', 'sigmoid', 'poisson', 'jeruk', 'lebah', 'pohon', 'som', 'pustaka', 'langkah'];
 fs.mkdirSync(keluar, { recursive: true });
 let n = 0, besar = 0;
 for (const [id, gambar] of Object.entries(semua)) {

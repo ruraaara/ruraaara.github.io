@@ -136,7 +136,7 @@ The site has no forms or disabled buttons. If it gets some, add their rules here
 
 ## Enamel pins
 
-Every badge, board emblem, menu icon, and stop on the 2026 Trail uses one of the 31 pins in `img/pin/`. They are drawn in `tools/pin-*.js`.
+Every badge, board emblem, menu icon, and stop on the 2026 Trail uses one of the 33 pins in `img/pin/`. They are drawn in `tools/pin-*.js`.
 
 1. **Flat color.** No gradients, shine, or glow.
 2. **Metal lines in `#c9a76c`** separate every shape, with the same thickness across the pin.

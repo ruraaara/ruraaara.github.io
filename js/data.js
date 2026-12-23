@@ -11,7 +11,7 @@ window.PORTO = {
   cv: 'cv/CV-Andara-Salbriya-Utami.pdf',   // tanpa nomor HP
 
   // pojok beranda: [angka, keterangan, ikon]
-  koin: [['17', 'public repos', 'kunci'], ['4', 'competitions: 2nd place & finalist', 'piala'], ['R & Python', 'main languages', 'github']],
+  koin: [['20+', 'public repos', 'kunci'], ['4', 'competitions: 2nd place & finalist', 'piala'], ['R & Python', 'main languages', 'github']],
 
   /* proyek
      warna: a terang, b aksen, c gelap, d tengah, e tombol dan label
@@ -120,6 +120,8 @@ window.PORTO = {
     sub: 'The coursework and exercises behind the projects above.',
     sorotan: { gambar: 'img/preview-som.webp', alt: 'U-Matrix of an 8×8 Self-Organizing Map with the samples of each wine cultivar', judul: 'Closer look: Self-Organizing Map', ket: 'Without seeing any labels, 96.1% of samples landed on neurons dominated by their own cultivar.', repo: 'SOM' },
     item: [
+      { judul: 'Statistics in R', ket: '177 scripts across 11 subjects', pin: 'pustaka', alat: 'R', repo: 'statistic-in-r' },
+      { judul: 'Activity recognition', ket: '94.7% accuracy from phone sensors, team of two', pin: 'langkah', alat: 'Python', repo: 'har-bpnn' },
       { judul: 'Self-Organizing Map', ket: 'MiniSom 8×8, 96.1% purity', pin: 'som', alat: 'Python', repo: 'SOM' },
       { judul: 'Tuning with PSO and ABC', ket: 'AI course final project', pin: 'lebah', alat: 'Python', repo: 'ABC-and-GWO-implementation' },
       { judul: 'Perceptron from scratch', ket: '75.8% accuracy, Neural Networks course', pin: 'perceptron', alat: 'Python', repo: 'Single-layer-Perceptron-JST' },
@@ -147,23 +149,23 @@ window.PORTO = {
     judul: 'Tool Galaxy',
     sub: 'Each planet is a tool I’ve used. The bigger the planet, the more repos use it.',
     alat: [
-      { n: 'Python', k: 'bahasa', di: ['FUWA', 'Lumen', 'AgriAlert', 'MaLaS ngoding', 'CDC', 'SOM', 'PSO & ABC', 'Perceptron'] },
-      { n: 'R', k: 'bahasa', di: ['Poisson regression', 'Cumulative logit', 'Dummy variables', 'Linear regression', 'Orange juice', 'Simulation techniques'] },
+      { n: 'Python', k: 'bahasa', di: ['FUWA', 'Lumen', 'AgriAlert', 'MaLaS ngoding', 'CDC', 'SOM', 'PSO & ABC', 'Perceptron', 'Activity recognition'] },
+      { n: 'R', k: 'bahasa', di: ['Poisson regression', 'Cumulative logit', 'Dummy variables', 'Linear regression', 'Orange juice', 'Simulation techniques', 'Statistics in R'] },
       { n: 'JavaScript', k: 'bahasa', di: ['FUWA', 'Lumen', 'MaLaS ngoding'] },
       { n: 'Excel', k: 'bahasa', di: ['AdaBoost', 'Adaline'] },
-      { n: 'pandas', k: 'ml', di: ['FUWA', 'Lumen', 'AgriAlert', 'MaLaS ngoding', 'CDC', 'PSO & ABC', 'Perceptron'] },
-      { n: 'scikit-learn', k: 'ml', di: ['FUWA', 'Lumen', 'MaLaS ngoding', 'SOM', 'PSO & ABC'] },
-      { n: 'TensorFlow', k: 'ml', di: ['AgriAlert'] },
+      { n: 'pandas', k: 'ml', di: ['FUWA', 'Lumen', 'AgriAlert', 'MaLaS ngoding', 'CDC', 'PSO & ABC', 'Perceptron', 'Activity recognition'] },
+      { n: 'scikit-learn', k: 'ml', di: ['FUWA', 'Lumen', 'MaLaS ngoding', 'SOM', 'PSO & ABC', 'Activity recognition'] },
+      { n: 'TensorFlow', k: 'ml', di: ['AgriAlert', 'Activity recognition'] },
       { n: 'ONNX', k: 'ml', di: ['AgriAlert'] },
       { n: 'statsmodels', k: 'ml', di: ['Lumen'] },
-      { n: 'VGAM', k: 'ml', di: ['Poisson regression', 'Cumulative logit', 'Dummy variables'] },
+      { n: 'VGAM', k: 'ml', di: ['Poisson regression', 'Cumulative logit', 'Dummy variables', 'Statistics in R'] },
       { n: 'MiniSom', k: 'ml', di: ['SOM'] },
-      { n: 'Jupyter & Colab', k: 'ml', di: ['FUWA', 'Lumen', 'SOM', 'Perceptron'] },
+      { n: 'Jupyter & Colab', k: 'ml', di: ['FUWA', 'Lumen', 'SOM', 'Perceptron', 'Activity recognition'] },
       { n: 'Satellite data', k: 'spasial', di: ['FUWA', 'Lumen', 'AgriAlert'] },
       { n: 'GeoPandas', k: 'spasial', di: ['FUWA', 'Lumen'] },
       { n: 'Earth Engine', k: 'spasial', di: ['Lumen'] },
       { n: 'Leaflet', k: 'spasial', di: ['Lumen'] },
-      { n: 'ggplot2', k: 'web', di: ['Poisson regression', 'Cumulative logit', 'Orange juice', 'Simulation techniques'] },
+      { n: 'ggplot2', k: 'web', di: ['Poisson regression', 'Cumulative logit', 'Orange juice', 'Simulation techniques', 'Statistics in R'] },
       { n: 'Plotly', k: 'web', di: ['AgriAlert', 'MaLaS ngoding', 'CDC'] },
       { n: 'Streamlit', k: 'web', di: ['AgriAlert', 'CDC'] },
       { n: 'FastAPI & GSAP', k: 'web', di: ['MaLaS ngoding'] }
@@ -180,11 +182,11 @@ window.PORTO = {
 
   /* jejak
      jenis: lomba | proyek | kuliah
-     tanggal: pembaruan terakhir di GitHub
+     tanggal: kapan proyeknya dikerjakan atau diunggah
      pin: gambar titiknya, dari img/pin/kecil/ */
   jejak: {
     judul: '2026 Trail',
-    sub: 'Follow the road. Stops are ordered by each repo’s latest update on GitHub.',
+    sub: 'Follow the road. Stops run in the order each project came together.',
     item: [
       { t: '2026-04-26', judul: 'Ordinal regression', ket: 'Two Categorical Data Analysis assignments', jenis: 'kuliah', pin: 'sigmoid' },
       { t: '2026-05-21', judul: 'Poisson regression', ket: 'COVID-19, fire, and WVS data', jenis: 'kuliah', pin: 'poisson' },
@@ -197,7 +199,9 @@ window.PORTO = {
       { t: '2026-10-15', judul: 'Regression, AdaBoost, Adaline', ket: 'Three exercises in one go', jenis: 'kuliah', pin: 'pohon' },
       { t: '2026-11-05', judul: 'Self-Organizing Map', ket: 'Wine data, 96.1% purity', jenis: 'kuliah', pin: 'som' },
       { t: '2026-11-14', judul: 'FUWA', ket: 'University Essay Competition, Logika UI 2026 (national level)', jenis: 'lomba', ke: 'fuwa' },
-      { t: '2026-12-08', judul: 'MaLaS ngoding', ket: 'Statistical Machine Learning course', jenis: 'proyek', ke: 'malas' }
+      { t: '2026-12-08', judul: 'MaLaS ngoding', ket: 'Statistical Machine Learning course', jenis: 'proyek', ke: 'malas' },
+      { t: '2026-12-17', judul: 'Activity recognition', ket: 'Neural Networks project, team of two', jenis: 'kuliah', pin: 'langkah' },
+      { t: '2026-12-24', judul: 'Statistics in R', ket: '177 coursework scripts in one library', jenis: 'kuliah', pin: 'pustaka' }
     ]
   },
 
