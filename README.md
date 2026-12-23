@@ -1,105 +1,148 @@
 # Dara’s Portfolio
 
-A portfolio you scroll through like a game event. Each project is an event screen, each tool is a planet, and 2026 is a winding road that chibi Dara walks along. It is plain HTML, CSS, and JavaScript, and the scenery, characters, and icons are drawn in SVG code.
+[![Chibi Dara sits on a crescent moon beside a bunny-eared robot. The lettering reads: Hi, I’m Dara, Statistics Student.](img/pratinjau-link.jpg)](https://ruraaara.github.io)
 
-The rest of this file is an editing guide in Indonesian.
+**Visit it at [ruraaara.github.io](https://ruraaara.github.io)**
 
----
+I study statistics, and I wanted a portfolio that feels like opening a game event, not another dashboard. Each project is an event screen, each tool is a planet, and 2026 is a winding road that chibi me walks along with a robot companion.
 
-Website portofolio bergaya layar event game. Tulisan di situsnya berbahasa Inggris. Dibuka dengan animasi tanpa teks, lalu pengunjung menggulir:
+The site is plain HTML, CSS, and JavaScript, with GSAP for the motion. Almost everything on it is drawn in SVG: the scenery, the characters, the lettering, and all 31 enamel pins.
 
-1. **Beranda**: chibi Dara duduk di bulan sabit, ditemani robot bertelinga kelinci
-2. **5 layar proyek** (FUWA, Lumen, AgriAlert, MaLaS ngoding, Placement Monitoring). Tiap proyek punya papan judul dengan pin khas, jendela lengkung berisi dashboard asli, kartu misi, dan pemandangan sendiri
-3. **Badge Collection**: tugas kuliah sebagai pin enamel, tiap gambarnya nyambung dengan isi tugasnya
-4. **Tool Galaxy**: grafik gelembung berbentuk planet (besar planet = jumlah repo)
-5. **2026 Trail**: jalan berliku yang diikuti chibi dan robot saat digulir
-6. **Send a Signal**: kontak, dengan Merapi dan Merbabu di atas lautan awan
+## Projects
 
-Menu pin di bawah layar baru **terbuka setelah eksplorasi 100%**, yaitu setelah pengunjung menggulir sampai akhir. Status "sudah terbuka" disimpan di browser pengunjung.
+| Project | The question behind it |
+|:---:|:---|
+| <img src="img/pin/fuwa.svg" width="80" height="80" alt="FUWA pin: a plane seeding a cloud"><br>**FUWA** | Which regencies have the best clouds for seeding today, and where does fire most need preventing?<br><br>2nd place, UEC Logika UI 2026<br>[Dashboard](https://ruraaara.github.io/Fuwa/), [code](https://github.com/ruraaara/Fuwa) |
+| <img src="img/pin/lumen.svg" width="80" height="80" alt="Lumen pin: a lantern with a city at night inside"><br>**Lumen** | How much can night lights seen from space tell us about poverty in a region?<br><br>Finalist, ASEC Unair 2026<br>[Map](https://ruraaara.github.io/Lumen/), [code](https://github.com/ruraaara/Lumen) |
+| <img src="img/pin/agrialert.svg" width="80" height="80" alt="AgriAlert pin: a magnifying glass over rice leaves"><br>**AgriAlert** | Can farmers identify a rice disease from just a photo, and prepare for El Niño at the same time?<br><br>Satria Data 2026<br>[App](https://agrialert-zyf8kn3qh5pl6zqxk6xfv7.streamlit.app/), [code](https://github.com/ruraaara/agrialert) |
+| <img src="img/pin/malas.svg" width="80" height="80" alt="MaLaS ngoding pin: a cat asleep on a keyboard"><br>**MaLaS ngoding** | How can people who don’t code yet still try classification, regression, and clustering?<br><br>Statistical ML course<br>[App](https://ruraaara.pythonanywhere.com/), [code](https://github.com/ruraaara/MaLaS-ngoding) |
+| <img src="img/pin/cdc.svg" width="80" height="80" alt="Placement Monitoring pin: a briefcase and a graduation cap"><br>**Placement Monitoring** | At which stage do most candidates drop out, and which students are most ready to be placed?<br><br>CDC SSF UNS 2026<br>[Dashboard](https://ssf-uns-dashboard-comp-5cnjoaiywt8yccebdyvhvm.streamlit.app/), [code](https://github.com/ruraaara/SSF-UNS-Dashboard-Comp) |
 
-## Cara gambarnya dibuat
+The site also holds 11 coursework badges, 20 tools in the Tool Galaxy, and 12 stops along the 2026 Trail.
 
-Hampir semua gambar digambar dengan kode SVG. Yang disimpan sebagai berkas: screenshot dashboard, daun di `img/aset/` yang dirapikan di Figma, lalu awan (juga di `img/aset/`), pin di `img/pin/`, dan judul di `img/judul/` yang dibuat oleh program di `tools/`. Tekniknya "susun bentuk": bentuk rumit dipecah jadi bentuk dasar (lingkaran, elips, bilah runcing), ditumpuk, lalu disatukan dengan satu garis tepi. Bentuk warna latar dipakai untuk memahat (ruang negatif).
+## Concept and design
 
-- **Rambut** punya dua lapisan. Lapisan atas membulat di samping headset dan ujungnya masuk ke pipi, leher, dan bahu (tiga undakan). Bagian panjangnya menyempit di leher lalu melenting keluar, dan ujung terbawahnya melengkung ke dalam. **Poni** dibelah: helai-helai runcing menyapu ke kedua sisi, dan helai panjang di samping pipi membingkai wajah. **Kilau rambut** berupa "cincin cahaya": deretan lensa runcing yang mengikuti lengkung kepala.
-- **Telinga kelinci** tumbuh dari bando headset, jadi terbaca sebagai satu benda: pangkalnya sempit, badannya melebar, ujungnya bulat. **Kaki** lurus di bawah pinggul, dan telapaknya menghadap ke depan.
-- **Lengan** menyatu dengan jaket: isi jaket ditimpakan di pangkal lengan sehingga garis ketiak hilang.
-- **Mata** = kelopak atas dulu, iris diletakkan di belakangnya, lalu kilau.
-- **Awan kecil** = satu bentuk awan tertiup angin dalam empat warna, dibuat oleh `node tools/bikin-awan.js`. **Awan besar dan semak** di latar = lingkaran-lingkaran yang disatukan.
-- **Papan judul** tingginya setengah pin, dan judulnya duduk di dalamnya. Hiasannya beda tiap tema: ombak air dan awan (FUWA), awan emas, lampion, dan kota (Lumen), sulur dan bunga lonceng emas (AgriAlert), pita sutra dan bola benang (MaLaS), pinus payung merah (Placement Monitoring), kristal dan piksel (Badge Collection), planet dan rasi bintang (Tool Galaxy), jalan dan awan (2026 Trail), hortensia dan pinggiran surat udara (Send a Signal). Semua ada di `FLOWS` (`js/deco.js`), dan aturan supaya tidak keramean ada di `DESIGN.md`.
-- **Hiasan kecil** (`js/deco.js`, bagian "benda kecil gaya pin") digambar seperti pinnya: warna rata, satu bayangan, satu bagian terang, dan garis emas yang tebalnya tetap. Aturannya ada di `DESIGN.md`. Aliran besar di papan memakai "sapuan berbulu": helai-helai runcing sejajar yang ujungnya pecah seperti bulu.
-- **Pita** = dua tepi yang bersilang di tiap pelintiran, jadi sisi depan dan sisi belakangnya bertemu di satu titik tajam. **Meteor** = kepala bintang segi empat, ekor yang memudar, dan dua helai tipis di sampingnya.
+The concept and art direction are mine. I had the idea, picked the references, and decided what stayed and what had to be redone.
 
-Latar juga punya **hiasan bergerak**, yaitu elemen kecil terpisah yang dianimasikan dengan CSS: buku melayang, buku terbuka yang mengepak, kertas berterbangan, lampion naik, daun gugur, tetes hujan, gelembung, pesawat kertas, dan amplop. Daftarnya ada di `FLOAT` (`scene.js`).
+- **Structure.** Projects as event screens with a preview window beside each mission card, tools as planets in a bubble chart, the year as a road to scroll along, and a menu that stays locked until you have seen everything.
+- **Characters.** Chibi me and a robot that shares my bunny ears. I chose the hairstyle and the proportions, and marked up the drafts until the anatomy looked right.
+- **Look.** Soft pastel skies with a few bright highlights, a different ornament for each title board, lettering that tells a story, and flat enamel pins instead of glossy badges. The starting point was the event screens in Genshin Impact.
+- **Retouching.** In Figma I reworked the pine leaves and the chibi’s hair highlight, and set how fine the grain should be.
 
-Antarbagian disambung dengan lapisan awan/semak yang warnanya meleleh dari bagian atas ke bagian bawah, jadi tidak ada potongan lurus.
+The palette, type, spacing, and the rules that keep the boards calm are in [DESIGN.md](DESIGN.md).
 
-## Warna, huruf, dan ukuran
+## Things to look for
 
-Semua keputusan desain (warna dan perannya, font, ukuran huruf, jarak, sudut, bayangan, gaya pin) ada di **`DESIGN.md`**, dan nilainya sama dengan `:root` di `css/style.css`.
+- The stars behind the home screen are real constellations: Lepus, the hare, and Crux, which is called Gubug Penceng in Javanese. Scorpius sits on the Tool Galaxy board.
+- The Poisson regression badge is a koi, because *poisson* is French for fish.
+- On the orange juice badge, the orange slice is a pie chart and the glass is a bar chart.
+- The key on the last badge has teeth shaped like git branches.
+- The page ends above the clouds at Merapi and Merbabu, two volcanoes north of Yogyakarta. The hearts rise from Merapi’s crater.
 
-Hiasan kecil (awan, daun, pita, benang) otomatis digeser ke keluarga warna bagiannya lewat `SHP.tone()` di `shape.js`, jadi tidak ada warna "nyasar".
+## How the art is made
 
-Aturan penulisan warna di kode: warna **huruf kecil** (`#ffd98a`) adalah warna rancangan yang tidak diubah, warna **HURUF BESAR** (`#FF8FC7`) boleh diselaraskan otomatis. Palet dasar tiap bagian ada di `COL` (`scene.js`), warna proyek di `warna` (`data.js`), dan warna antarmuka di `:root` (`css/style.css`). Karakter (Dara dan robot) sengaja tidak diselaraskan supaya tetap cerah.
+Complex pictures are broken into circles, ellipses, and tapered blades. The pieces are stacked, then joined under a single outline, so a cloud or a lock of hair reads as one shape.
 
-## Struktur
+- **Hair** is layered like a wig. The top layer is rounded and tucks into the cheeks and neck, and the long strands flick outward.
+- **Ribbons** are two edges that cross at every twist, so the front and back of the fabric meet at one sharp point.
+- **Small props**, such as lanterns, books, and paper planes, follow the same rules as the pins: flat color, one shade, one highlight, and a gold line that keeps its thickness.
+- **Scenery** is drawn to fit the screen, and each section melts into the next through layers of clouds and bushes.
+
+Scrolling stays light because only the section on screen moves, and it only moves with `transform` and `opacity`. Visitors who ask their device to reduce motion get a still version with no intro.
+
+## Run it on your computer
+
+```bash
+git clone https://github.com/ruraaara/ruraaara.github.io.git
+```
+
+```bash
+cd ruraaara.github.io
+```
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`. Use a local server like this one, because the fonts don’t load when `index.html` is opened directly.
+
+## Folders
 
 ```
-portfolio/
-├── DESIGN.md                # panduan tampilan: warna, huruf, jarak, komponen
 ├── index.html
-├── css/style.css            # tata letak dan gaya kartu, tombol, dock
-├── js/data.js               # SEMUA ISI: teks, angka, warna, link  ← edit di sini
-├── js/shape.js              # alat "susun bentuk": bilah runcing, awan, daun, bunga, pita, meteor
-├── js/judul.js              # daftar judul bergaya logo (dibuat otomatis, jangan diedit)
-├── js/deco.js               # hiasan bergaya game + aliran banner tiap tema
-├── js/chara.js              # chibi Dara, robot, bulan sabit
-├── js/banner.js             # papan judul: bentuk papan dan hiasan yang membungkusnya
-├── js/scene.js              # pemandangan tiap bagian + sambungan antarbagian
-├── js/art.js                # bingkai jendela dan planet
-├── js/meteor.js             # meteor di bagian bertema malam
-├── js/fx.js                 # transisi pita sutra saat pindah lewat menu
-├── js/app.js                # merakit halaman, animasi masuk, menu, galaksi, jalan berliku
-├── js/intro.js              # animasi pembuka
-├── js/vendor/               # GSAP + ScrollTrigger
-├── fonts/                   # Potta One, Mochiy Pop One (angka), RocknRoll One + lisensi OFL
-├── cv/                      # CV untuk diunduh pengunjung (tanpa nomor HP)
-├── img/                     # screenshot dashboard (WebP), kepala avatar untuk ikon, gambar pratinjau link
-│   ├── pin/                 # 31 pin enamel; kecil/ = versi ikon
-│   ├── judul/               # judul bergaya logo
-│   └── aset/                # daun dari Figma dan awan
-├── figma-assets/            # gambar dalam bentuk SVG untuk diedit di Figma
-└── tools/                   # program pembuat gambar: pin, judul, awan, ikon, aset Figma (tidak dipakai pengunjung)
+├── css/style.css       layout, cards, buttons, menu
+├── js/
+│   ├── data.js         all content: text, numbers, colors, links
+│   ├── app.js          puts the page together: entrances, menu, galaxy, trail
+│   ├── shape.js        drawing toolkit: blades, clouds, leaves, ribbons, meteors
+│   ├── deco.js         ornaments for the title boards and backgrounds
+│   ├── banner.js       title boards
+│   ├── judul.js        list of lettered titles (generated)
+│   ├── chara.js        chibi Dara, the robot, the crescent moon
+│   ├── scene.js        scenery and the joins between sections
+│   ├── art.js          preview windows and planets
+│   ├── fx.js           ribbon transition for menu jumps
+│   ├── intro.js        opening animation
+│   ├── meteor.js       meteors in the night sections
+│   └── vendor/         GSAP and ScrollTrigger
+├── img/                screenshots, pins, lettered titles, leaves, clouds
+├── fonts/              Potta One, Mochiy Pop One, RocknRoll One
+├── cv/                 public CV
+├── figma-assets/       every drawing as a layered SVG for Figma
+└── tools/              scripts that generate the pins, titles, clouds, and icons
 ```
 
-## Mengedit gambar di Figma
+Comments in the code are in Indonesian.
 
-Semua gambar juga tersedia sebagai SVG di folder `figma-assets/` (karakter, banner, pin, bingkai, hiasan, dan latar), lengkap dengan nama layer. Seret file-filenya ke Figma untuk diedit. Panduannya ada di `figma-assets/PANDUAN-FIGMA.md`. Untuk membuat ulang isinya setelah kode gambar berubah, jalankan `node tools/ekspor-figma.js`.
+## Editing guide
 
-## Mengubah isi (`js/data.js`)
+<details>
+<summary><b>Text, numbers, and links</b></summary>
 
-| Mau ubah | Bagian |
+<br>
+
+Everything is in `js/data.js`.
+
+| To change | Edit |
 |---|---|
-| Nama, sapaan, bio | `nama`, `sapaan`, `peran`, `bio` |
-| Angka di Beranda | `koin` |
-| Email, LinkedIn, CV | `email`, `linkedin`, `cv` (kosong = kanalnya tidak ditampilkan). File CV publik ada di `cv/`, tanpa nomor HP |
-| Proyek | objek di `proyek`: judul, misi (`tanya`), `langkah`, `temuan`, `alat`, `gambar`, `demo`, `repo` |
-| Warna tiap proyek | `warna: { a: terang, b: aksen, c: gelap, d: tengah, e: tombol & label }` (dipakai papan, kartu, tombol, transisi) |
-| Hiasan bingkai jendela dan gambar di puncaknya | `motif`: `cloud`, `lantern`, `rice`, `paw`, atau `plane` |
-| Warna kotak temuan | elemen ketiga `temuan`: `gold`, `purple`, atau `blue` |
-| Lencana kuliah | `arsip.item` (`pin` = nama gambar di `img/pin/`). Kartu terakhir, tautan ke semua repo, ada di `arsip.semua` |
-| Pin di sebelah angka Beranda dan daftar keahlian | elemen terakhir tiap baris di `koin` dan `inventaris.keahlian` |
-| Planet alat | `inventaris.alat` (`di` = daftar repo yang memakainya) |
-| Titik di jalan berliku | `jejak.item` (`ke` = id proyek yang dibuka dari situ) |
+| Name, greeting, bio | `nama`, `sapaan`, `peran`, `bio` |
+| Numbers on the home screen | `koin` |
+| Email, LinkedIn, CV | `email`, `linkedin`, `cv` (leave one empty to hide it) |
+| Projects | the objects in `proyek`: title, question (`tanya`), steps (`langkah`), findings (`temuan`), tools (`alat`), screenshot (`gambar`), `demo`, `repo` |
+| Project colors | `warna`: `a` light, `b` accent, `c` dark, `d` middle, `e` buttons and labels |
+| Ornament on the preview window | `motif`: `cloud`, `lantern`, `rice`, `paw`, or `plane` |
+| Color of a finding | its third value: `gold`, `purple`, or `blue` |
+| Coursework badges | `arsip.item`, where `pin` is a file name in `img/pin/` |
+| Planets | `inventaris.alat`, where `di` lists the repos that use the tool |
+| Stops on the trail | `jejak.item`, where `ke` is the id of the project it opens |
 
-**Menambah proyek:** salin satu objek di `proyek`, ganti `id` (huruf kecil tanpa spasi), lalu taruh screenshot 1200×750 di `img/`. Buat juga pinnya dengan nama yang sama dengan `id` (lihat bagian di bawah). Layar, menu, dan transisinya ikut bertambah otomatis. Untuk papan dan pemandangan khusus, tambahkan `id` baru di `PRESET` (`banner.js`) serta `COL`, `SEAM`, `SEAMCOL`, `BUILD` (`scene.js`); tanpa itu proyek baru memakai gaya FUWA.
+To add a project, copy one object in `proyek`, give it a new `id` (lowercase, no spaces), and add a 1200×750 screenshot to `img/` and a pin with the same name as the `id`. The screen, menu, and transition appear on their own. For a custom board and scenery, add the `id` to `PRESET` in `banner.js` and to `COL`, `SEAM`, `SEAMCOL`, and `BUILD` in `scene.js`.
 
-## Mengganti tulisan judul
+If the site moves to another address, update `og:image` in `index.html` so link previews keep working.
 
-Judul seperti “FUWA” dengan tulisan “cloud seeding” di bawahnya adalah gambar. Kalau tulisan `judul` di `js/data.js` kamu ganti, situsnya tetap aman: judul itu otomatis tampil pakai font biasa. Kalau mau logonya ikut baru:
+</details>
 
-1. Ubah kata, font, atau warnanya di `tools/judul-resep.py` (satu fungsi = satu judul). Tulisan di `Papan('id', 'Tulisan', …)` harus sama persis dengan `judul` di `data.js`. Ruang tulisannya kira-kira x 226–640 dan y 60–160; ukuran papannya ada di `PAPAN` (`js/deco.js`).
-2. Jalankan:
+<details>
+<summary><b>Pins</b></summary>
+
+<br>
+
+One function draws one pin: `tools/pin-koleksi.js` (coursework), `tools/pin-kontak.js` (contact, skills, home screen), and `tools/pin-banner.js` (title boards). The drawing tools are in `tools/pin-dasar.js`.
+
+```bash
+node tools/bikin-pin.js
+```
+
+This rewrites every pin in `img/pin/` and the icon versions in `img/pin/kecil/`. Add names to redraw only those, for example `node tools/bikin-pin.js xo jeruk`. A pin drawn in Figma works too: export it as a 240×240 SVG with the same file name, and don’t run the script for that pin again.
+
+</details>
+
+<details>
+<summary><b>Lettered titles</b></summary>
+
+<br>
+
+If a title in `js/data.js` changes, the site falls back to a normal font for that title. To redraw the lettering, edit its recipe in `tools/judul-resep.py` so the text matches `data.js` exactly, then run:
 
 ```bash
 pip install fonttools shapely skia-pathops uharfbuzz
@@ -109,53 +152,30 @@ pip install fonttools shapely skia-pathops uharfbuzz
 python3 tools/bikin-judul.py
 ```
 
-Fontnya diunduh sendiri dari Google Fonts ke `tools/.font/` (semuanya berlisensi OFL, tidak ikut dikirim ke pengunjung). Pasangan yang dipakai sekarang: Cherry Bomb One, Leckerli One, Shrikhand, Yellowtail, Titan One, Pixelify Sans, Bowlby One, Bagel Fat One, Oleo Script Swash Caps, Bungee, Chango, dan Rammetto One.
+The script downloads the lettering fonts from Google Fonts. Visitors never download them, because the letters are already shapes.
 
-## Mengubah atau menambah pin
+</details>
 
-Gambar pin ada di `tools/pin-koleksi.js` (tugas kuliah), `tools/pin-kontak.js` (kontak, keahlian, angka Beranda), dan `tools/pin-banner.js` (papan judul). Satu fungsi = satu pin, dan alat gambarnya ada di `tools/pin-dasar.js`. Aturan gayanya ada di `DESIGN.md`.
+<details>
+<summary><b>Chibi</b></summary>
 
-```bash
-node tools/bikin-pin.js
-```
+<br>
 
-Perintah itu menulis ulang semua pin ke `img/pin/` dan versi ikonnya ke `img/pin/kecil/`. Untuk beberapa pin saja, sebut namanya: `node tools/bikin-pin.js xo jeruk`. Pin baru yang juga mau dipakai sebagai ikon kecil perlu ditambahkan ke daftar `DIPAKAI_KECIL` di `tools/bikin-pin.js`.
+Poses are in `POSE` in `js/chara.js`, and colors are in `C` at the top of the same file: `hair`, `hairD`, `hairM`, `hairT`, `hairL` for the hair, `iris`, `irisM`, `irisL` for the eyes, `ear` and `earP` for the ears, and `jac` and `trim` for the jacket. After a change, run `node tools/bikin-ikon.js` (needs Playwright) to update the icon.
 
-Pin juga boleh digambar di Figma: simpan sebagai SVG 240×240 di `img/pin/` dengan nama yang sama. Jangan jalankan `bikin-pin.js` untuk pin itu lagi, karena hasil Figma-nya akan tertimpa.
+</details>
 
-## Mengubah chibi
+<details>
+<summary><b>Figma files</b></summary>
 
-Bentuk badan tiap pose (duduk, melambai, berjalan) ada di `POSE` dalam `js/chara.js`: letak lengan, tangan, dan kaki. Setelah avatarnya berubah, buat ulang ikon kepalanya dengan `node tools/bikin-ikon.js` (butuh Playwright).
+<br>
 
-Warna chibi ada di objek `C` paling atas `js/chara.js`:
+Drag the SVGs in `figma-assets/` into Figma. The layers are named, and [the guide](figma-assets/PANDUAN-FIGMA.md) is in Indonesian. After changing the drawing code, export them again with `node tools/ekspor-figma.js`.
 
-- rambut: `hair` (badan), `hairD` (gelap), `hairM` dan `hairT` (helai terang), `hairL` (garis)
-- mata: `iris`, `irisM`, `irisL`
-- telinga kelinci: `ear`, `earP`
-- jaket: `jac`, `trim`
+</details>
 
-## Menjalankan di komputer
+## Credits
 
-Jalankan lewat server lokal (font tidak termuat kalau `index.html` dibuka langsung):
-
-```bash
-python -m http.server 8000
-```
-
-Lalu buka `http://localhost:8000`, atau pakai ekstensi **Live Server** di VS Code.
-
-## Online gratis
-
-- **Netlify**: buka app.netlify.com/drop, lalu seret folder `portfolio` ke sana.
-- **Vercel**: upload folder ini ke repo GitHub, lalu *Import Project* di vercel.com.
-- **GitHub Pages**: buat repo, push isi folder ini (`index.html` harus langsung di repo, bukan di dalam folder lagi), lalu *Settings → Pages → Deploy from a branch → main / root*. Kalau nama repo-nya `ruraaara.github.io`, alamat situsnya jadi pendek: `https://ruraaara.github.io/`.
-
-Gambar yang muncul saat link dibagikan di LinkedIn atau WhatsApp ada di `img/pratinjau-link.jpg`. Kalau alamat situsnya bukan `https://ruraaara.github.io/`, ganti alamat di baris `og:image` pada `index.html`.
-
-## Catatan
-
-- Tombol **Open dashboard** (FUWA) dan **Open map** (Lumen) mengarah ke `ruraaara.github.io/Fuwa` dan `ruraaara.github.io/Lumen`. Aktifkan GitHub Pages di kedua repo itu supaya link-nya hidup.
-- Intro diputar sekali per sesi browser. Tombol ⟲ di kanan atas memutarnya lagi; tombol »» atau Esc melewatinya.
-- Untuk menguji ulang "menu terkunci", hapus data situs di browser (atau buka jendela penyamaran).
-- Pengunjung yang menyalakan "kurangi animasi" langsung masuk tanpa intro, transisi, meteor, dan kerlip.
-- Supaya scroll ringan: tidak ada scroll-snap, tidak ada kanvas yang menggambar terus-menerus, dan animasi yang berjalan hanya transform/opacity (dikerjakan GPU) di bagian yang sedang dilihat. Papan judul dipecah jadi tiga lapis (latar dan papan, pin, hiasan depan), dan bagian chibi yang bergerak punya lembar SVG sendiri, supaya animasinya tidak menggambar ulang seluruh gambar.
+- **Text fonts:** Potta One, Mochiy Pop One, and RocknRoll One, under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)).
+- **Lettering fonts:** Cherry Bomb One, Leckerli One, Shrikhand, Yellowtail, Titan One, Pixelify Sans, Bowlby One, Bagel Fat One, Oleo Script Swash Caps, Bungee, Chango, and Rammetto One. All are under the Open Font License except Yellowtail, which is under Apache 2.0.
+- **Animation:** [GSAP](https://gsap.com) and ScrollTrigger.
