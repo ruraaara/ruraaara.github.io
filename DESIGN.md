@@ -77,9 +77,10 @@ All three are free (Open Font License, see `fonts/OFL.txt`) and stored in `fonts
 
 Dara’s name and the nine board titles are pictures (`img/judul/*.svg`) that pair two typefaces, such as bubble letters with handwriting. The letters are already shapes, so visitors never download those fonts.
 
-- **The letters tell a story.** Two words are stacked at an angle, and one or two letters hold something from the project: a sprout in “Agri”, cat ears in “MaLaS”, a magnifying glass in “Monitoring”, a road and a flag in “2026 Trail”.
-- **The board stays visible.** It is half as tall as the pin (108 of 216), so two words fit and the frame stays whole around them. Only small things, such as a cloud, a moon, or an ear, may cross the top edge.
+- **The letters tell a story.** Two words are stacked at an angle, and one or two letters hold something from the project: a sprout in “Agri”, a sleeping cat in “MaLaS”, stars in “Galaxy”, a magnifying glass in “Monitoring”, a road and a flag in “2026 Trail”.
+- **The board stays visible.** It is half as tall as the pin (108 of 216), so two words fit and the frame stays whole around them. The letters and what they hold, such as a sprout, an ear, or a moon, stay inside the frame.
 - **If a title doesn’t fit, the board changes,** and the letters don’t shrink until they look plain.
+- **Even spacing.** The script measures the gaps: letters sit the same distance apart, and no word covers another.
 - **Big word:** gradient fill, a dark outline, then a thin white line that follows the letters. **Small word in a thin font:** no white line, and a thicker dark outline.
 - Each title uses two main colors from the table below: one matches the board and one contrasts with it.
 - The real text is still there for screen readers.

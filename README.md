@@ -153,7 +153,7 @@ pip install fonttools shapely skia-pathops uharfbuzz
 python3 tools/bikin-judul.py
 ```
 
-The script downloads the lettering fonts from Google Fonts. Visitors never download them, because the letters are already shapes.
+The script downloads the lettering fonts from Google Fonts. Two aren’t there, Cottorway and Transforma Script: download them yourself and save them as `tools/.font/Cottorway.ttf` (the Bold style) and `tools/.font/Transforma.ttf`. Visitors never download them, because the letters are already shapes.
 
 </details>
 
@@ -178,5 +178,5 @@ Drag the SVGs in `figma-assets/` into Figma. The layers are named, and [the guid
 ## Credits
 
 - **Text fonts:** Potta One, Mochiy Pop One, and RocknRoll One, under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)).
-- **Lettering fonts:** Cherry Bomb One, Leckerli One, Shrikhand, Yellowtail, Titan One, Pixelify Sans, Bowlby One, Bagel Fat One, Oleo Script Swash Caps, Bungee, Chango, and Rammetto One. All are under the Open Font License except Yellowtail, which is under Apache 2.0.
+- **Lettering fonts:** Cherry Bomb One, Leckerli One, Shrikhand, Titan One, Pixelify Sans, Bowlby One, Bagel Fat One, Oleo Script Swash Caps, Rammetto One, Mystery Quest, and Irish Grover, under the Open Font License, except Irish Grover, which is under Apache 2.0. Also Transforma Script by Fontfabric (free) and Cottorway by FoxType (free for personal use). Those two font files aren’t in this repo.
 - **Animation:** [GSAP](https://gsap.com) and ScrollTrigger.
