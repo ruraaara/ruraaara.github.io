@@ -40,6 +40,41 @@ class Papan(Logo):
             o += i['svg']
         s.kotak = unary_union([by, s.bs] + [i['sil'] for i in s.it]).buffer(1).bounds; s.rinci = dict(putih=len(d(putih)), huruf=len(s.defs))
         return f'<defs>{s.defs}</defs>{o}'
+from shapely.geometry import Point, box
+def dari_poli(g, ch='*', tol=.18): return Huruf(ch, dari_d(poli_d(g, tol, 50)))
+def gemuk(hs, d, buang=0):
+    """tebalkan huruf tipis; buang = bintik yang luasnya di bawah ini dihapus"""
+    out = []
+    for h in hs:
+        g = [P for P in (h.p.geoms if hasattr(h.p, 'geoms') else [h.p]) if P.area > buang]; out.append(dari_poli(unary_union(g).buffer(d, 12), h.ch))
+    return out
+def ulir(cx, cy, r, putaran=1.6, mulai=0, arah=1, r1=1.5):
+    n = int(putaran * 26); return [(cx + math.cos(math.radians(mulai) + arah*2*math.pi*putaran*i/n) * (r + (r1-r)*i/n), cy + math.sin(math.radians(mulai) + arah*2*math.pi*putaran*i/n) * (r + (r1-r)*i/n)) for i in range(n + 1)]
+def sulur(d, w0, w1, ekor=None):
+    """garis yang menipis dari w0 ke w1, opsional lanjut jadi ulir"""
+    L = alur(dari_d(d), 24); q = list(L.coords) + (ekor or []); n = len(q); return unary_union([LineString([q[i], q[i+1]]).buffer((w0 + (w1-w0)*i/n)/2, 8) for i in range(n-1) if q[i] != q[i+1]])
+def bintang(x, y, r, rot=0, d=.5):
+    q = [(x + math.cos(math.radians(rot - 90 + i*36)) * (r if i % 2 == 0 else r*d), y + math.sin(math.radians(rot - 90 + i*36)) * (r if i % 2 == 0 else r*d)) for i in range(10)]; return Polygon(q).buffer(-r*.08).buffer(r*.2, 8).buffer(-r*.08)
+RAPAT, BARIS = 3.9, 7.4   # jarak antarhuruf (garis tepinya pas ketemu jadi satu) dan jarak antarkata/baris
+def geser_sampai(hs, lain, jarak):
+    """geser mendatar sampai jaraknya pas; dipakai buat huruf ke huruf dan kata ke kata"""
+    g = lambda h: unary_union([x.p for x in h]); L = lain if hasattr(lain, 'bounds') else g(lain); G = g(hs); lo = L.bounds[0] - G.bounds[2] - 60; hi = L.bounds[2] - G.bounds[0] + jarak + 1
+    d = hi
+    while d > lo and affinity.translate(G, d, 0).distance(L) >= jarak: d -= .5
+    return geser(hs, d + .5, 0)
+def tata(hs, x, jarak=RAPAT, spasi=None):
+    """huruf dirapatkan satu-satu dengan jarak yang sama"""
+    out = [geser([hs[0]], x - hs[0].b[0], 0)[0]]
+    for k, h in enumerate(hs[1:], 1): out.append(geser_sampai([h], out[-1:], jarak + (spasi or {}).get(k, 0))[0])
+    return out
+def ambil(daf, y):
+    """(huruf, font, ukuran, naik, putar, tebal)"""
+    return [gemuk(kata(ch, f, uk, 0, y + dy, rot=rot), tb)[0] for ch, f, uk, dy, rot, tb in daf]
+def periksa(L):
+    """jarak terkecil antarhuruf, antarkata, dan hiasan ke huruf"""
+    if not hasattr(L, 'cek'): return
+    dalam = min(x.p.distance(y.p) for w in L.cek for x, y in zip(w, w[1:])); U = [unary_union([h.p for h in w]) for w in L.cek]
+    print('   ', L.id, 'antarhuruf %.1f' % dalam, '| antarkata', [round(U[i].distance(U[j]), 1) for i in range(len(U)) for j in range(i)], '| batas', [round(v) for v in unary_union(U).bounds])
 
 @daftar
 def fuwa():
@@ -55,36 +90,49 @@ def fuwa():
 @daftar
 def lumen():
     L = Papan('lumen', 'Lumen', '#1f1354', garis='#fff8e6'); L.baca = 'Lumen: night lights'
-    a = kata('Lumen', 'Shrikhand', 98, 236, 130, jarak=-1, rot=[-3, 1, -1, 2, 3], dy=[0, 1, 0, -1, -2]); b = batas(a)
-    L.tulis(a, ['#fffdf0', '#ffe48f', '#ffa552'], tepi='#8a3f1c', wt=2.2, bawah='#e87a3a', hb_=3.4, kil=(4.6, 3.7, 17))
-    L.kecil(kata('night lights', 'Yellowtail', 47.5, 456, 150.5, putar=-3), ['#fbf6ff', '#cdb9ff'], '#4a2aa0')
-    L.hias(sabit(242, 66, 19, rot=-18, w=1.5)).hias(bintang4(615, 85, 12.5, isi='#fff0b0', garis='#c98a1c', w=1.3)).hias(bintang4(634, 104, 6.5, isi='#e2d5ff', garis='#4a2aa0', w=1.1))
-    return L
+    a = tata(gemuk(kata('Lumen', 'IrishGrover', 75, 0, 119, rot=[-2, 2, -2, 2, 2], sk=[1.08, 1, 1, 1, 1.03]), 2), 250); A = batas(a)
+    n = gemuk(kata('night', 'Transforma', 35, 0, 152), .9); l = gemuk(kata('lights', 'Transforma', 35, 0, 152), .9); n = tata(n, 0, 3); l = tata(l, 0, 3); l = geser(l, batas(n)[2] + 13 - batas(l)[0], 0); b = n + l; b = geser(b, 634 - batas(b)[2], 0)
+    L.tulis(a, ['#fffdf0', '#ffe48f', '#ffa552'], tepi='#8a3f1c', wt=2.2, bawah='#e87a3a', hb_=2.8, kil=(3.4, 2.8, 13)); L.kecil(b, ['#fbf6ff', '#cdb9ff'], '#4a2aa0', wt=2.2)
+    L.hias(sabit(a[0].b[0] + 1, a[0].b[1] + 12, 13, rot=-18, w=1.7)).hias(bintang4(A[2] + 26, 84, 11, isi='#fff0b0', garis='#c98a1c', w=1.3)).hias(bintang4(A[2] + 46, 101, 6, isi='#e2d5ff', garis='#4a2aa0', w=1.1)); L.cek = [a, b]; return L
 
 @daftar
 def agrialert():
     L = Papan('agrialert', 'AgriAlert', '#0f3b2c')
-    a = kata('Agri', 'Leckerli', 92, 226, 127, putar=-4); a[3], (tx, ty, tw) = tanpa_titik(a[3]); p = a[3].b[1] + 3
-    for w, c in ((6.2, '#1b5c40'), (2.9, '#7fce5f')): L.hias(Hias().g(f'M{tx-1} {p}C{tx} {p-5} {tx+1} {p-8} {tx+1} {p-11}', c, w, sil=w > 4))
-    L.hias(daun(tx + 1, p - 9, .98, 4, w=1.8)).hias(daun(tx + 1, p - 9, .83, -112, isi='#c3ee86', urat='#6db84a', w=1.8))
-    L.tulis(a, ['#f6ffd8', '#a6e47c', '#3aa964'], tepi='#1b5c40', wt=2.2, bawah='#23895a', hb_=3.1, kil=(4.4, 3.5, 15))
-    b = kata('Alert', 'TitanOne', 78, 405, 152, jarak=.8, rot=[-3, 2, -2, 3, -3], dy=[0, -1, 0, -1, -2])
-    L.tulis(b, ['#fff8c8', '#ffd153', '#f47f38'], tepi='#8a3a12', wt=2.2, bawah='#d9601f', hb_=3.4, kil=(4.8, 3.9, 16), pisah=2.6)
-    L.hias(sorot(607, 92, 10, 21, (-104, -66, -28), '#ffb347', 4.6))
-    return L
+    a = kata('Agri', 'Mystery', 74, 0, 119, rot=[-3, 2, -2, 2]); a[3], _ = tanpa_titik(a[3]); a = tata(gemuk(a, 1.9), 242, 4.6); q = a[3].b; tx, p = (q[0]+q[2])/2 + 1, q[1] + 3; A = batas(a)
+    v = dari_poli(sulur(f'M{A[0]+3} 132C{A[0]-7} 153 {A[0]+16} 158 {A[0]+50} 157C{A[0]+80} 156 {A[0]+100} 156 {A[2]-11} 151', 4.8, 4.2, ulir(A[2]-15, 143, 7.5, 1.05, 62, -1, 3)))
+    b = geser_sampai(tata(kata('Alert', 'TitanOne', 74, 0, 153, rot=[-2, 2, -2, 2, -2]), 0), a + [v], BARIS)
+    L.tulis([v], ['#a6e47c', '#3aa964'], tepi='#1b5c40', wt=2.2)
+    for w, c in ((6.2, '#1b5c40'), (2.9, '#7fce5f')): L.hias(Hias().g(f'M{tx-1} {p}C{tx} {p-3} {tx+1} {p-5} {tx+1} {p-8}', c, w, sil=w > 4))
+    L.hias(daun(tx + 1, p - 7, .66, 22, w=1.9)).hias(daun(tx + 1, p - 7, .56, -112, isi='#c3ee86', urat='#6db84a', w=2))
+    L.tulis(a, ['#f6ffd8', '#a6e47c', '#3aa964'], tepi='#1b5c40', wt=2.2, bawah='#23895a', hb_=2.4, kil=(3, 2.6, 11))
+    L.hias(daun(A[0] + 6, 151, .5, 205, w=2)).hias(daun(A[0] + 40, 154.5, .52, -20, isi='#c3ee86', urat='#6db84a', w=2)).hias(daun(A[2] - 38, 153.5, .5, -25, w=2))
+    L.tulis(b, ['#fff8c8', '#ffd153', '#f47f38'], tepi='#8a3a12', wt=2.2, bawah='#d9601f', hb_=3.2, kil=(4.6, 3.7, 15)); B = batas(b)
+    L.hias(sorot(B[2] - 6, B[1] + 2, 11, 20, (-100, -62, -24), '#ffb347', 4.4)); L.cek = [a, b, [v]]; return L
 
 @daftar
 def malas():
     L = Papan('malas', 'MaLaS ngoding', '#24145c')
-    a = kata('MaLaS', 'CherryBomb', 90, 230, 131, rot=[-4, 3, -2, 3, 5], dy=[0, -1, 2, -1, 0]); m = a[0].b; w = m[2] - m[0]; kup = Hias()
-    for T in (aff(m[0] + w*.29, m[1] + 5, 1.12, -10), aff(m[0] + w*.76, m[1] + 3, 1.12, 9, -1)): kup.p('M-15 9C-16-4-14.6-15-12-20C-11-22-8.6-22-7-20.4C0-14 7-6 11 3Z', '#cbb0ff', T, '#35217e', 4).p('M-9.6 4C-10.4-3-9.8-9-8.4-13C-3-8.4 1.4-3 4 2Z', '#ff9fcf', T, sil=False)
-    L.hias(kup); x, y = a[4].b[2], a[4].b[3]; q = lambda dx, dy: f'{x + dx*.8} {y + dy*.8}'
-    e1 = f'M{q(-16, -10)}C{q(14, 2)} {q(30, -16)} {q(22, -38)}C{q(17, -52)} {q(28, -62)} {q(38, -54)}'; e2 = f'M{q(25, -54)}C{q(28, -59)} {q(33, -59)} {q(38, -54)}'
-    L.hias(Hias().g(e1, '#35217e', 12.6).g(e1, '#8f6cf0', 8.6, sil=False).g(e2, '#e9dcff', 8.6, sil=False))
-    L.tulis(a, ['#f3e9ff', '#bda0ff', '#7650e4'], tepi='#35217e', wt=2.3, bawah='#5a38c4', hb_=3.4, kil=(4.8, 3.8, 16))
-    b = kata('ngoding', 'Pixelify', 58, 402, 153); L.tulis(b, ['#e2fff7', '#8bf0d8', '#3cc4b0'], tepi='#0f4f57', wt=2.2, bawah='#239a90', hb_=2.8, pisah=2.6); bb = batas(b)
-    L.hias(Hias().p(f'M{bb[2]+8} 147h16v6h-16z', '#ffe27a', garis='#0f4f57', w=4), pisah=2.6)
-    return L
+    a = kata('MaLaS', 'CherryBomb', 70, 0, 121.5, rot=[-3, 5, -3, 6, 9], dy=[0, 0, -1, 0, 0]); a = tata(a, 238); m = a[0].b; w = m[2] - m[0]; kup = Hias()
+    for T in (aff(m[0] + w*.29, m[1] + 5, .78, -10), aff(m[0] + w*.76, m[1] + 3, .78, 9, -1)): kup.p('M-15 9C-16-4-14.6-15-12-20C-11-22-8.6-22-7-20.4C0-14 7-6 11 3Z', '#cbb0ff', T, '#35217e', 4.4).p('M-9.6 4C-10.4-3-9.8-9-8.4-13C-3-8.4 1.4-3 4 2Z', '#ff9fcf', T, sil=False)
+    L.hias(kup); x, y = a[4].b[2] - 8, a[4].b[3] - 9; e1 = f'M{x-6} {y}C{x+18} {y+8} {x+32} {y-6} {x+27} {y-24}C{x+23} {y-37} {x+32} {y-45} {x+41} {y-38}'
+    L.hias(Hias().g(e1, '#35217e', 12.4).g(e1, '#8f6cf0', 8, sil=False).g(f'M{x+30} {y-38}C{x+33} {y-42} {x+38} {y-42} {x+41} {y-38}', '#e9dcff', 8, sil=False))
+    # jejak kaki kucing jalan ke "ngoding", lalu gelembung mimpi dari ekornya
+    J = Hias()
+    for px, py, pr in ((262, 150, 68), (300, 143, 74), (338, 151, 70), (376, 144, 78)):
+        J.p(lingkar(px, py, 5.2), '#b79bf5', sil=False)
+        for o in (-48, 0, 48): J.p(lingkar(px + math.sin(math.radians(pr + o))*8.6, py - math.cos(math.radians(pr + o))*8.6, 2.3), '#b79bf5', sil=False)
+    L.belakang(J); gx, gy = x + 98, 87; aw = unary_union([Point(gx + dx, gy + dy).buffer(r, 24) for dx, dy, r in ((-30, 2, 13), (-13, -7, 15), (9, -8, 16), (28, 0, 13.5), (12, 8, 13), (-12, 8, 13))]); G = Hias().p(poli_d(aw, .1, 50), '#fdf8ff', garis='#35217e', w=2.2)
+    for bx, by, r in ((gx - 40, gy + 19, 4.4), (gx - 49, gy + 26, 2.8)): G.p(lingkar(bx, by, r), '#fdf8ff', garis='#35217e', w=2)
+    for zx, zy, k in ((gx - 25, gy + 9, 2.3), (gx - 11, gy + 8, 3), (gx + 7, gy + 8, 3.8)):
+        z = unary_union([box(zx + c*k - .02, zy - (4-t)*k - .02, zx + (c+1)*k + .02, zy - (3-t)*k + .02) for t, br in enumerate(('1111', '0011', '0110', '1111')) for c, q in enumerate(br) if q == '1'])
+        G.p(poli_d(z, .01, 50), '#23a596', sil=False)
+    L.hias(G)
+    L.tulis(a, ['#f3e9ff', '#bda0ff', '#7650e4'], tepi='#35217e', wt=2.3, bawah='#5a38c4', hb_=3, kil=(4.2, 3.4, 14))
+    cx, cy = (m[0]+m[2])/2, m[3] - 27; muka = Hias()
+    for d in (-1, 1): muka.g(f'M{cx + d*12 - 5.5} {cy - 2}q5.500 6 11 0', '#35217e', 2.7, sil=False).p(lingkar(cx + d*16.5, cy + 6, 3.1), '#ff9fcf', sil=False)
+    L.hias(muka.g(f'M{cx - 5} {cy + 4}q2.500 3.600 5 0q2.500 3.600 5 0', '#35217e', 2.1, sil=False))
+    b = kata('ngoding', 'Pixelify', 47, 0, 153); b = geser(b, 616 - batas(b)[2], 0); L.tulis(b, ['#e2fff7', '#8bf0d8', '#3cc4b0'], tepi='#0f4f57', wt=2.2, bawah='#239a90', hb_=2.6); bb = batas(b)
+    L.hias(Hias().p(f'M{bb[2]+8} 147.6h14v5.400h-14z', '#ffe27a', garis='#0f4f57', w=4)); L.cek = [a, b]; return L
 
 @daftar
 def cdc():
@@ -114,16 +162,21 @@ def arsip():
 @daftar
 def inv():
     L = Papan('inv', 'Tool Galaxy', '#0a2c3a')
-    a = kata('Tool', 'Bungee', 49, 230, 101, jarak=1, putar=-3); T, o1, o2, l = a
-    L.tulis([T, l], ['#fff6d4', '#ffd36a'], tepi='#7a4a12', wt=2.1, bawah='#e8a637', hb_=2.6, kil=(3.1, 2.6, 10))
-    for o, isi, gl, tr, c in [(o1, '#ffb36b', '#e8803f', '#ffe9c9', '#ffe08a'), (o2, '#9fe9dc', '#3aa6ab', '#effffb', None)]:
-        x0, y0, x1, y1 = o.b; L.hias(planet((x0+x1)/2, (y0+y1)/2, (y1-y0)/2 - .4, isi, gl, tr, c, '#7a4a12', '#5a2a4a', rot=-22, w=2.1, k=1.5))
-    b = kata('Galaxy', 'Chango', 73, 284, 149, putar=-2)
-    L.tulis(b, ['#f4fffc', '#94efde', '#30aeb8'], tepi='#0f5560', wt=2.3, bawah='#1f8c98', hb_=3.4, kil=(4.3, 3.5, 15), pisah=2.6)
-    ob = 'M294 152C216 142 226 110 300 94C390 74 588 58 616 80C630 92 612 110 588 124'
-    L.belakang(Hias().g(ob, '#8fe8dc', 2.2, sil=False).g(ob, '#ffffff', .9, sil=False, op='.75')).belakang(planet(575, 74, 7.5, '#ffd36a', '#e39a35', '#fff6d8', garis='#7a4a12', w=1.5)).belakang(planet(245, 135, 5.4, '#9fe9dc', '#3aa6ab', '#effffb', garis='#0f5560', w=1.3))
-    L.hias(bintang4(488, 82, 12, isi='#fff0b0', garis='#c98a1c', w=1.3)).hias(bintang4(512, 93, 6, isi='#ffffff', garis='#1c8a94', w=1.1))
-    return L
+    ob = 'M322 158C214 154 220 118 296 100C390 76 590 54 622 80C640 98 606 126 572 138'
+    L.belakang(Hias().g(ob, '#8fe8dc', 2.4).g(ob, '#ffffff', 1, sil=False, op='.75')).belakang(planet(566, 69.5, 8, '#ffd36a', '#e39a35', '#fff6d8', garis='#7a4a12', w=1.6))
+    T, o1, o2, l = gemuk(kata('Tool', 'Cottorway', 48, 0, 92), .8); r = 16.5; cy = 92 - r + 1; ling = lambda o: Huruf('o', dari_d(lingkar(100, cy, r)))
+    pl = Huruf('o', dari_poli(planet(100, cy, r - 1.5, '#fff', '#fff', '#fff', '#fff', rot=-22, w=2, k=1.14).sil).r); T, o1, o2, l = tata([T, ling(o1), pl, l], 234, 4.6)
+    L.tulis([T, l], ['#fff6d4', '#ffd36a'], tepi='#7a4a12', wt=2.1, bawah='#e8a637', hb_=2.2, kil=(2.8, 2.4, 10))
+    cx = (o1.b[0]+o1.b[2])/2; L.hias(Hias().p(lingkar(cx, cy, r), L.grad(['#d8fbff', '#58cfe0'], cy - r, cy + r), garis='#7a4a12', w=2.6).p(poli_d(bintang(cx, cy + .6, r*.8, 0), .1, 80), '#ffd36a', garis='#b9741e', w=1.6, sil=False))
+    cx = (o2.b[0]+o2.b[2])/2; L.hias(planet(cx, cy, r - 1.5, '#ffb36b', '#e8803f', '#ffe9c9', '#9fe9dc', '#7a4a12', '#7a4a12', rot=-22, w=2, k=1.14))
+    b = tata(gemuk(kata('Galaxy', 'Cottorway', 76, 0, 152, rot=[-2, 2, -1, 2, -2, 2]), 1), 0); atas = batas(b)[1]; b = geser(b, 318 - batas(b)[0], max(0, 92 + .8 + BARIS - atas)); B = batas(b)
+    ps = [bintang(b[0].b[0] + 3, b[0].b[3] - 5, 9.5, -14), bintang(b[5].b[2] - 1, b[5].b[1] + 1, 10, 12)]; B = batas(b)
+    besar = lambda g: max(g.geoms, key=lambda q: q.area) if hasattr(g, 'geoms') else g
+    b = [dari_poli(besar(h.p.difference(unary_union([q.buffer(3.6) for q in ps]))), h.ch) for h in b]
+    L.tulis(b, ['#f4fffc', '#94efde', '#30aeb8'], tepi='#0f5560', wt=2.3, bawah='#1f8c98', hb_=3, kil=(3.8, 3, 13))
+    for x, y, r, t, c in [(276, 130, 7, -12, '#ffe07a')]: L.hias(Hias().p(poli_d(bintang(x, y, r, t), .1, 80), c, garis='#0f5560', w=2))
+    for q in ps: L.hias(Hias().p(poli_d(q, .1, 80), '#ffe07a', garis='#0f5560', w=2))
+    L.cek = [[T, l], [o1], [o2], b]; return L
 
 @daftar
 def jejak():
@@ -139,15 +192,13 @@ def jejak():
 @daftar
 def kontak():
     L = Papan('kontak', 'Send a Signal', '#1a2a74')
-    a = kata('Send a', 'Leckerli', 47, 228, 96, putar=-3)
-    L.tulis(a, ['#fff2f8', '#ffb6d6', '#f77cb0'], tepi='#8c2f66', wt=2.1, bawah='#e0609a', hb_=2.4, kil=(2.9, 2.6, 10))
-    b = kata('Signal', 'TitanOne', 77, 345, 150.5, jarak=1, rot=[-4, 2, -2, 2, -2, 3], dy=[0, 0, -2, -1, -2, -2]); b[1], (tx, ty, tw) = tanpa_titik(b[1])
-    L.tulis(b, ['#f5f9ff', '#aecdff', '#5688f0'], tepi='#2a469e', wt=2.3, bawah='#3a68d6', hb_=3.4, kil=(4.7, 3.8, 16), pisah=2.6)
-    L.hias(hati(tx, ty + 1, 1, -6, w=1.7), pisah=2.4)
-    L.belakang(Hias().g('M230 152C244 158 262 156 274 144', '#ffd6e8', 2.2, sil=False, dash='.1 5.6').g('M306 128C318 121 330 119 344 122', '#ffd6e8', 2.2, sil=False, dash='.1 5.6'))
-    T = aff(290, 134, 1.12, -14); L.hias(Hias().p('M-13-8.4q0-1.6 1.6-1.6h22.8q1.6 0 1.6 1.6v16.8q0 1.6-1.6 1.6h-22.8q-1.6 0-1.6-1.6z', '#fff8ee', T, garis='#2a469e', w=1.8).g('M-11.6-8.6L0 1.4L11.6-8.6', '#2a469e', 1.5, T, sil=False)).hias(hati(290.6, 135.6, .5, -14, w=1.1)); gl = Hias(); X, Y = batas(b)[2] + 3, 97
-    for i, r in enumerate((11, 21, 31)): gl.g(f'M{X + math.cos(math.radians(-78))*r} {Y + math.sin(math.radians(-78))*r}A{r} {r} 0 0 1 {X + math.cos(math.radians(2))*r} {Y + math.sin(math.radians(2))*r}', ['#ff7fb4', '#ff9cc6', '#ffc0dc'][i], 4.8)
-    L.hias(gl); return L
+    a = ambil([('S', 'Cottorway', 45, 0, -3, .5), ('e', 'Transforma', 52, 0, 2, 1.7), ('n', 'Transforma', 52, 0, 0, 1.7), ('d', 'Cottorway', 44, 0, 2, .5), ('a', 'Cottorway', 45, 0, 3, .5)], 95); a = tata(a, 230, 3.8, {4: 11})
+    b = ambil([('S', 'Cottorway', 74, 0, -3, .9), ('ı', 'Cottorway', 70, 0, 2, .9), ('g', 'Cottorway', 68, -5, -2, .9), ('n', 'Transforma', 79, 0, 0, 2.6), ('a', 'Cottorway', 70, 0, 2, .9), ('l', 'Transforma', 79, 0, 2, 2.6)], 148); b = geser_sampai(tata(b, 0), a, BARIS); q = b[1].b; tx, ty = (q[0]+q[2])/2 + 1, q[1] - 11.5
+    L.tulis(a, ['#fff2f8', '#ffb6d6', '#f77cb0'], tepi='#8c2f66', wt=2.1, bawah='#e0609a', hb_=2.1, kil=(2.4, 2.2, 9)); L.tulis(b, ['#f5f9ff', '#aecdff', '#5688f0'], tepi='#2a469e', wt=2.3, bawah='#3a68d6', hb_=2.8, kil=(3.8, 3, 13)); L.hias(hati(tx, ty, .92, -4, w=1.8))
+    T = aff(282, 132, 1.12, -12); L.belakang(Hias().g('M228 148C240 153 252 150 262 142', '#ffd6e8', 2.2, sil=False, dash='.1 5.6').g('M301 128C312 122 322 121 332 124', '#ffd6e8', 2.2, sil=False, dash='.1 5.6'))
+    L.hias(Hias().p('M-13-8.4q0-1.6 1.6-1.6h22.8q1.6 0 1.6 1.6v16.8q0 1.6-1.6 1.6h-22.8q-1.6 0-1.6-1.6z', '#fff8ee', T, garis='#2a469e', w=1.8).g('M-11.6-8.6L0 1.4L11.6-8.6', '#2a469e', 1.5, T, sil=False)).hias(hati(282.6, 133.6, .5, -12, w=1.1)); gl = Hias(); X, Y = batas(b)[2] + 6, 96
+    for i, r in enumerate((9, 17)): gl.g(f'M{X + math.cos(math.radians(-78))*r} {Y + math.sin(math.radians(-78))*r}A{r} {r} 0 0 1 {X + math.cos(math.radians(2))*r} {Y + math.sin(math.radians(2))*r}', ['#ff7fb4', '#ff9cc6', '#ffc0dc'][i], 4.4)
+    L.hias(gl); L.cek = [a, b]; return L
 
 @daftar
 def dara():

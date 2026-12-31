@@ -50,6 +50,10 @@ FONT = {
     'Sonsie': ('ofl/sonsieone/SonsieOne-Regular.ttf', None),
     'Yellowtail': ('apache/yellowtail/Yellowtail-Regular.ttf', None),
     'Lobster': ('ofl/lobster/Lobster-Regular.ttf', None),
+    'IrishGrover': ('apache/irishgrover/IrishGrover-Regular.ttf', None),
+    'Mystery': ('ofl/mysteryquest/MysteryQuest-Regular.ttf', None),
+    'Cottorway': (None, None),    # dua ini gak ada di Google Fonts, taruh sendiri di tools/.font/
+    'Transforma': (None, None),
     'Potta': ('ofl/pottaone/PottaOne-Regular.ttf', None),
 }
 
@@ -59,6 +63,7 @@ def font(n):
     if n in _f: return _f[n]
     os.makedirs(CACHE, exist_ok=True); jalur, sumbu = FONT[n]; p = os.path.join(CACHE, n + '.ttf')
     if not os.path.exists(p):
+        if not jalur: raise SystemExit(f'Font {n} belum ada. Unduh sendiri, lalu simpan di {p}')
         with urllib.request.urlopen(GF + jalur, timeout=60) as r: data = r.read()
         open(p, 'wb').write(data)
         if sumbu:
@@ -366,7 +371,7 @@ exec(compile(open(os.path.join(DI, 'judul-resep.py'), encoding='utf-8').read(), 
 if __name__ == '__main__':
     pilih = sys.argv[1:]; akar = os.path.dirname(DI); map_ = os.path.join(akar, 'img', 'judul'); os.makedirs(map_, exist_ok=True); daf = {}; total = 0
     for fn in LOGO:
-        L = fn()
+        L = fn(); periksa(L)
         if pilih and L.id not in pilih: pass
         isi = L.svg(); x0, y0, x1, y1 = L.kotak; x0, y0, x1, y1 = math.floor(x0 - 1), math.floor(y0 - 1), math.ceil(x1 + 1), math.ceil(y1 + 1); w, h = x1 - x0, y1 - y0
         s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0} {y0} {w} {h}" width="{w}" height="{h}">{isi}</svg>\n'; total += len(s)
